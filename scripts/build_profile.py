@@ -243,7 +243,7 @@ def ai(t, mobile=False):
 
 
 def pillar(t, title, line, labels):
-    w, h = TILE, 172
+    w, h = TILE, 208
     body = panel(w, h, t) + text(26, 44, title, 22, t["ink"], 700, extra='letter-spacing="-.3"') \
         + text(26, 70, line, 15.5, t["mute"]) + chips(26, 92, labels, w - 44, t["chip"], t["ink"])
     return svg(w, h, f"{title}: {', '.join(labels)}", body, gutter=GUTTER)
@@ -388,7 +388,8 @@ def render(data):
         add("ai", ai(t))
         add("ai-mobile", ai(t, mobile=True))
         add("systems", pillar(t, "Systems & Cloud", "Servers kept running, networks locked down.",
-                              ["Linux", "Windows Server", "Docker", "AWS", "Oracle Cloud"]))
+                              ["Linux", "Windows Server", "Docker", "AWS", "Oracle Cloud",
+                               "M365", "Entra", "Copilot Studio"]))
         add("automation", pillar(t, "macOS & Automation", "If I do it twice, I script it.",
                                  ["Bash", "Python", "Go", "PowerShell", "Apple Silicon"]))
         for name, (language, stars) in data["projects"].items():

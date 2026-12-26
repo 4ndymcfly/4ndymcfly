@@ -4,7 +4,7 @@
 
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/ai-mobile-light.svg"><source media="(max-width: 600px)" srcset="assets/ai-mobile-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/ai-light.svg"><img src="assets/ai-dark.svg" width="824" alt="AI-powered engineering with Claude Code, Codex, MCP servers and self-hosted agents. Workflow: plan, build, verify, ship."></picture>
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/systems-light.svg"><img src="assets/systems-dark.svg" width="414" alt="Systems and Cloud: Linux, Windows Server, Docker, AWS, Oracle Cloud"></picture> <picture><source media="(prefers-color-scheme: light)" srcset="assets/automation-light.svg"><img src="assets/automation-dark.svg" width="414" alt="macOS and Automation: Bash, Python, Go, PowerShell, Apple Silicon"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/systems-light.svg"><img src="assets/systems-dark.svg" width="414" alt="Systems and Cloud: Linux, Windows Server, Docker, AWS, Oracle Cloud, M365, Entra, Copilot Studio"></picture> <picture><source media="(prefers-color-scheme: light)" srcset="assets/automation-light.svg"><img src="assets/automation-dark.svg" width="414" alt="macOS and Automation: Bash, Python, Go, PowerShell, Apple Silicon"></picture>
 
 ### Things I’ve built
 

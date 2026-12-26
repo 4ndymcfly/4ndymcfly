@@ -19,7 +19,7 @@ FEATURED = [repo(name) for name in bp.PROJECTS]
 class ProfileTest(unittest.TestCase):
     def test_forks_private_and_profile_repo_are_ignored(self):
         data = bp.summarize(FEATURED + [repo("f", fork=True), repo("p", private=True), repo(bp.USER)])
-        self.assertEqual((data["repos"], data["stars"]), (4, 4))
+        self.assertEqual((data["repos"], data["stars"]), (len(bp.PROJECTS), len(bp.PROJECTS)))
 
     def test_missing_featured_repo_stops_the_build(self):
         with self.assertRaises(SystemExit):

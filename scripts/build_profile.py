@@ -31,7 +31,10 @@ THEMES = {
 # Colour follows the language, never its rank.
 LANGUAGE_SLOT = {"Python": 0, "Shell": 1, "C": 2}
 
+FLAGSHIP = "macupdate"  # gets the full-width card
+
 PROJECTS = {
+    "macupdate": ("One dashboard to update your Mac:", "Homebrew, App Store, AI tools and macOS.", "TUI + console"),
     "linux-mole": ("Safe maintenance for Linux", "servers running Docker.", "142 tests"),
     "macos-ssd-monitor": ("SMART health, temperature and", "history for Apple Silicon Macs.", "multi-disk"),
     "42env": ("One script to set up the whole", "dev environment for 42 students.", "Neovim + Kitty"),
@@ -266,6 +269,78 @@ def project(t, name, language, stars):
     return svg(w, h, f"{name}: {line1} {line2}", "".join(body), gutter=GUTTER)
 
 
+FLAGSHIP_CSS = """
+.bar{transform-box:fill-box;transform-origin:left;animation:bar 6s cubic-bezier(.3,.1,.3,1) infinite}
+@keyframes bar{0%{transform:scaleX(0)}45%,100%{transform:scaleX(1)}}
+.done{animation:done 6s steps(1) infinite}
+@keyframes done{0%{opacity:0}48%,100%{opacity:1}}
+"""
+
+
+def dashboard(x, y, width):
+    """A miniature of the macupdate dashboard. Always dark, like the hero's panel."""
+    out = [f'<rect x="{x}" y="{y}" width="{width}" height="158" rx="12" fill="#14121f" stroke="#3a3654" stroke-width="1.5"/>',
+           text(x + 18, y + 27, "macupdate", 13, "#a78bfa", 700, "m"),
+           text(x + width - 18, y + 27, "up to date at a glance", 11.5, "#a9b4bf", 500, "m", 'text-anchor="end"')]
+    left, bar = x + 108, width - 150
+    for i, name in enumerate(("Homebrew", "App Store", "AI tools", "macOS")):
+        cy, delay = y + 55 + i * 27, f'style="animation-delay:{i * .35:.2f}s"'
+        out += [text(x + 18, cy + 4, name, 13, "#e5e7eb", 500, "m"),
+                f'<rect x="{left}" y="{cy - 5}" width="{bar}" height="10" rx="3" fill="#2a2740"/>',
+                f'<rect class="bar" {delay} x="{left}" y="{cy - 5}" width="{bar}" height="10" rx="3" fill="url(#mu)"/>',
+                f'<path class="done" {delay} d="M{x + width - 31} {cy}l4 4 8-9" fill="none" stroke="#4ade80" '
+                f'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>']
+    return "".join(out)
+
+
+def flagship(t, name, language, stars, mobile=False):
+    w, h, x = (400, 366, 28) if mobile else (824, 206, 40)
+    line1, line2, tag = PROJECTS[name]
+    # Logo of the project, drawn on a 256 grid
+    logo = (f'<g transform="translate({x} 26) scale(.1875)"><rect x="4" y="4" width="248" height="248" rx="58" '
+            'fill="#14121f" stroke="url(#mu)" stroke-width="8"/><g fill="none" stroke-width="17" stroke-linecap="round" '
+            'stroke-linejoin="round"><path d="M62 112A68 68 0 0 1 183 88M187 55V91H151M194 144A68 68 0 0 1 73 168M69 201V165H105" '
+            'stroke="url(#mu)"/><path d="M101 129L121 149L157 109" stroke="#4ade80"/></g></g>')
+    body = ['<defs><linearGradient id="mu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/>'
+            '<stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>',
+            panel(w, h, t), logo, text(x + 62, 58, name, 25, t["ink"], 700, "m"),
+            text(w - 26, 40, "↗", 20, t["accent"], 700, extra='text-anchor="end"'),
+            text(x, 104, line1, 16.5, t["mute"]), text(x, 127, line2, 16.5, t["mute"]),
+            f'<circle cx="{x + 5}" cy="160" r="5" fill="{language_color(t, language)}"/>',
+            text(x + 18, 165, f"{language}  ·  {tag}" + (f"  ·  ★ {stars}" if stars else ""), 13, t["ink"], 500, "m"),
+            dashboard(x, 184, w - 2 * x) if mobile else dashboard(424, 24, 340)]
+    return svg(w, h, f"{name}: {line1} {line2}", "".join(body), FLAGSHIP_CSS)
+
+
+def guide(t, mobile=False):
+    """The Apple Watch guide. Not a project of mine: the card credits the module's author."""
+    w, h, x = (400, 110, 24) if mobile else (824, 92, 26)
+    title, credit = "sudo with your Apple Watch", "module by mostpinkest"
+    # Logo of the guide, drawn on a 256 grid
+    logo = (f'<g transform="translate({x - 6} 18) scale(.21875)"><path d="M88 58L96 14H160L168 58M88 198L96 242H160L168 198" '
+            'fill="#2c3242" stroke="#566074" stroke-width="5" stroke-linejoin="round"/>'
+            '<rect x="203" y="98" width="13" height="36" rx="6" fill="#566074"/>'
+            '<rect x="52" y="50" width="152" height="156" rx="44" fill="#14121f" stroke="url(#aw)" stroke-width="10"/>'
+            '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M82 92L98 106L82 120M108 121H132" '
+            'stroke="#e5e7eb" stroke-width="10"/><path class="tick" pathLength="1" d="M100 157L121 177L163 134" '
+            'stroke="url(#aw)" stroke-width="16"/></g></g>')
+    body = ['<defs><linearGradient id="aw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/>'
+            '<stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>', panel(w, h, t), logo,
+            text(w - 26, 40, "↗", 20, t["accent"], 700, extra='text-anchor="end"')]
+    tx = x + 58
+    body.append(text(tx, 41, title, 17 if mobile else 19, t["ink"], 700))
+    if mobile:
+        body += [text(tx, 66, "My step-by-step guide", 15, t["mute"]), text(tx, 87, credit, 15, t["mute"])]
+    else:
+        body += [text(tx, 66, f"My step-by-step guide  ·  {credit}", 15.5, t["mute"]),
+                 chips(w - 122, 20, ["guide"], 80, t["chip"], t["ink"])]
+    css = """
+.tick{stroke-dasharray:1;animation:tick 5s ease-out infinite}
+@keyframes tick{0%{stroke-dashoffset:1}16%,100%{stroke-dashoffset:0}}
+"""
+    return svg(w, h, f"{title}: my step-by-step guide, {credit}", "".join(body), css, GUTTER)
+
+
 def languages(t, counts):
     w, h, x, width = TILE, 150, 26, TILE - 52
     groups = [(n, counts[n]) for n in LANGUAGE_SLOT if counts.get(n)]
@@ -317,7 +392,13 @@ def render(data):
         add("automation", pillar(t, "macOS & Automation", "If I do it twice, I script it.",
                                  ["Bash", "Python", "Go", "PowerShell", "Apple Silicon"]))
         for name, (language, stars) in data["projects"].items():
-            add(name, project(t, name, language, stars))
+            if name == FLAGSHIP:
+                add(name, flagship(t, name, language, stars))
+                add(f"{name}-mobile", flagship(t, name, language, stars, mobile=True))
+            else:
+                add(name, project(t, name, language, stars))
+        add("apple-watch", guide(t))
+        add("apple-watch-mobile", guide(t, mobile=True))
         add("languages", languages(t, data["languages"]))
         add("numbers", numbers(t, data["repos"], data["stars"]))
         for slug, label in (("blog", "hackingepico.com"), ("linkedin", "LinkedIn"), ("hackthebox", "Hack The Box")):

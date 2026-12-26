@@ -34,7 +34,7 @@ LANGUAGE_SLOT = {"Python": 0, "Shell": 1, "C": 2}
 FLAGSHIP = "macupdate"  # gets the full-width card
 
 PROJECTS = {
-    "macupdate": ("One dashboard to update your Mac:", "Homebrew, App Store, AI tools and macOS.", "TUI + console"),
+    "macupdate": ("One dashboard to update and clean your Mac:", "Homebrew, App Store, AI tools and macOS.", "TUI + console"),
     "linux-mole": ("Safe maintenance for Linux", "servers running Docker.", "142 tests"),
     "macos-ssd-monitor": ("SMART health, temperature and", "history for Apple Silicon Macs.", "multi-disk"),
     "42env": ("One script to set up the whole", "dev environment for 42 students.", "Neovim + Kitty"),

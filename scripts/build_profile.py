@@ -373,9 +373,10 @@ def numbers(t, repos, stars):
 
 def link(t, label):
     w, h = 266, 54
-    return svg(w, h, label, panel(w, h, t)
-               + text(22, 33, label, 16, t["ink"], 600)
-               + text(w - 22, 34, "↗", 18, t["accent"], 700, extra='text-anchor="end"'), gutter=GUTTER)
+    bg, ink, _ = t["ai"]
+    return svg(w, h, label, f'<rect width="{w}" height="{h}" rx="14" fill="{bg}"/>'
+               + text(22, 33, label, 16, ink, 650)
+               + text(w - 22, 34, "↗", 18, ink, 700, extra='text-anchor="end"'), gutter=GUTTER)
 
 
 def render(data):

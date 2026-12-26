@@ -1,6 +1,6 @@
 <div align="center">
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/hero-mobile-light.svg"><source media="(max-width: 600px)" srcset="assets/hero-mobile-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg"><img src="assets/hero-dark.svg" width="824" alt="Andrés Lorente, senior sysadmin at APLITOP in Málaga, Spain. Systems: 20+ years. Security: OSCP and eJPTv2. AI: Claude Code and Codex."></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/hero-mobile-light.svg"><source media="(max-width: 600px)" srcset="assets/hero-mobile-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg"><img src="assets/hero-dark.svg" width="824" alt="Andrés Lorente, senior sysadmin and IT support at APLITOP in Málaga, Spain. Systems: 20+ years. Security: OSCP and eJPTv2. AI: Claude Code and Codex."></picture>
 
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/ai-mobile-light.svg"><source media="(max-width: 600px)" srcset="assets/ai-mobile-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/ai-light.svg"><img src="assets/ai-dark.svg" width="824" alt="AI-powered engineering with Claude Code, Codex, MCP servers and self-hosted agents. Workflow: plan, build, verify, ship."></picture>
 

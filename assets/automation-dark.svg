@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="414" height="180" viewBox="-4 -4 414 180" role="img" aria-label="macOS &amp; Automation: Bash, Python, Go, PowerShell, Apple Silicon">
+<title>macOS &amp; Automation: Bash, Python, Go, PowerShell, Apple Silicon</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.motion{display:none}}
+</style>
+<rect x=".75" y=".75" width="404.5" height="170.5" rx="14" fill="#10151c" stroke="#2b3440" stroke-width="1.5"/><text x="26" y="44" font-size="22" font-weight="700" fill="#f1f4f7" letter-spacing="-.3">macOS &amp; Automation</text><text x="26" y="70" font-size="15.5" font-weight="400" fill="#9ba7b4" >If I do it twice, I script it.</text><rect x="26" y="92" width="52" height="28" rx="7" fill="#1b232d"/><text x="52.0" y="110.55" font-size="13" font-weight="500" fill="#f1f4f7" class="m" text-anchor="middle">Bash</text><rect x="86" y="92" width="68" height="28" rx="7" fill="#1b232d"/><text x="120.0" y="110.55" font-size="13" font-weight="500" fill="#f1f4f7" class="m" text-anchor="middle">Python</text><rect x="162" y="92" width="36" height="28" rx="7" fill="#1b232d"/><text x="180.0" y="110.55" font-size="13" font-weight="500" fill="#f1f4f7" class="m" text-anchor="middle">Go</text><rect x="206" y="92" width="99" height="28" rx="7" fill="#1b232d"/><text x="255.5" y="110.55" font-size="13" font-weight="500" fill="#f1f4f7" class="m" text-anchor="middle">PowerShell</text><rect x="26" y="128" width="123" height="28" rx="7" fill="#1b232d"/><text x="87.5" y="146.55" font-size="13" font-weight="500" fill="#f1f4f7" class="m" text-anchor="middle">Apple Silicon</text>
+</svg>

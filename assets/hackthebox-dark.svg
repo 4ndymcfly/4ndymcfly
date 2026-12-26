@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="274" height="62" viewBox="-4 -4 274 62" role="img" aria-label="Hack The Box">
+<title>Hack The Box</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.motion{display:none}}
+</style>
+<rect x=".75" y=".75" width="264.5" height="52.5" rx="14" fill="#10151c" stroke="#2b3440" stroke-width="1.5"/><text x="22" y="33" font-size="16" font-weight="600" fill="#f1f4f7" >Hack The Box</text><text x="244" y="34" font-size="18" font-weight="700" fill="#f7c566" text-anchor="end">↗</text>
+</svg>

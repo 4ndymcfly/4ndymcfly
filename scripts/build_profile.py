@@ -173,7 +173,7 @@ HERO_CSS = """
 .cur{animation:cur 1.1s steps(1) infinite}
 @keyframes cur{50%{opacity:0}}
 """
-HERO_TITLE = ("Andrés Lorente, senior sysadmin at APLITOP in Málaga, Spain. "
+HERO_TITLE = ("Andrés Lorente, senior sysadmin and IT support at APLITOP in Málaga, Spain. "
               "Systems: 20+ years. Security: OSCP and eJPTv2. AI: Claude Code and Codex.")
 
 
@@ -194,7 +194,7 @@ def hero(t, mobile=False):
     y = 48 if mobile else 66
     body = [panel(w, h, t), prompt(x, y, "whoami"),
             rise(.1, text(x, y + 56, "Andrés Lorente", name, t["ink"], 750, extra='letter-spacing="-1"')),
-            rise(.2, text(x, y + 91, "Senior SysAdmin · Security · AI", 20, t["ink"], 500)),
+            rise(.2, text(x, y + 91, "Senior SysAdmin · IT Support · Security · AI", 17 if mobile else 20, t["ink"], 500)),
             rise(.3, text(x, y + 119, "APLITOP, Málaga, Spain", 17, t["mute"]))]
     if not mobile:
         body.append(prompt(x, y + 172))

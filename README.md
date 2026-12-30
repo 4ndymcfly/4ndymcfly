@@ -14,6 +14,6 @@
 
 ### Find me
 
-<a href="https://hackingepico.com"><picture><source media="(prefers-color-scheme: light)" srcset="assets/blog-light.svg"><img src="assets/blog-dark.svg" width="274" alt="Blog: hackingepico.com"></picture></a> <a href="[REDACTED]"><picture><source media="(prefers-color-scheme: light)" srcset="assets/linkedin-light.svg"><img src="assets/linkedin-dark.svg" width="274" alt="LinkedIn"></picture></a> <a href="https://app.hackthebox.com/profile/1357718"><picture><source media="(prefers-color-scheme: light)" srcset="assets/hackthebox-light.svg"><img src="assets/hackthebox-dark.svg" width="274" alt="Hack The Box"></picture></a>
+<a href="https://hackingepico.com"><picture><source media="(prefers-color-scheme: light)" srcset="assets/blog-light.svg"><img src="assets/blog-dark.svg" width="274" alt="Blog: hackingepico.com"></picture></a> <a href="https://app.hackthebox.com/profile/1357718"><picture><source media="(prefers-color-scheme: light)" srcset="assets/hackthebox-light.svg"><img src="assets/hackthebox-dark.svg" width="274" alt="Hack The Box"></picture></a>
 
 </div>

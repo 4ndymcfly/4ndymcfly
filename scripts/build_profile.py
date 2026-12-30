@@ -403,7 +403,7 @@ def render(data):
         add("apple-watch-mobile", guide(t, mobile=True))
         add("languages", languages(t, data["languages"]))
         add("numbers", numbers(t, data["repos"], data["stars"]))
-        for slug, label in (("blog", "hackingepico.com"), ("linkedin", "LinkedIn"), ("hackthebox", "Hack The Box")):
+        for slug, label in (("blog", "hackingepico.com"), ("hackthebox", "Hack The Box")):
             add(slug, link(t, label))
     return cards
 
